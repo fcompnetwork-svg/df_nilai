@@ -1,0 +1,41 @@
+{
+  "name": "df-nilai-desktop",
+  "version": "1.0.0",
+  "description": "Aplikasi Desktop Daftar Nilai & Daftar Hadir — SMP Negeri 1 Sampang",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "id.sch.smpn1sampang.dfnilai",
+    "productName": "Daftar Nilai SMPN 1 Sampang",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "main.js",
+      "connect.html",
+      "icon.png"
+    ],
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}
+

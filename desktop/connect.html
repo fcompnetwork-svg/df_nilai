@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengaturan Server — Daftar Nilai SMPN 1 Sampang</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: #f1f5f9;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 32px;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      }
+      .logo {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto 12px;
+      }
+      h1 {
+        font-size: 18px;
+        text-align: center;
+        margin: 0 0 6px;
+        color: #0f294a;
+      }
+      p.sub {
+        font-size: 12px;
+        text-align: center;
+        color: #64748b;
+        margin: 0 0 20px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #334155;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+      input:focus {
+        outline: none;
+        border-color: #2563eb;
+      }
+      button {
+        width: 100%;
+        padding: 10px 16px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      .err {
+        color: #be123c;
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        margin-bottom: 12px;
+        display: none;
+      }
+      .hint {
+        margin-top: 14px;
+        font-size: 11px;
+        color: #64748b;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img src="icon.png" alt="Logo SMPN 1 Sampang" class="logo" />
+      <h1>Daftar Nilai SMPN 1 Sampang</h1>
+      <p class="sub">Hubungkan Aplikasi Desktop ke Server Database Pusat</p>
+
+      <div id="errBox" class="err"></div>
+
+      <form id="form">
+        <label for="url">Alamat Server (Domain / IP VPN)</label>
+        <input
+          id="url"
+          type="text"
+          placeholder="https://nilai.sekolah.sch.id atau http://10.8.0.1:1040"
+          required
+        />
+        <button type="submit">Simpan & Hubungkan</button>
+      </form>
+
+      <div class="hint">
+        Contoh:<br />
+        • Domain internet: <code>https://nilai.smpn1sampang.sch.id</code><br />
+        • IP VPN / WireGuard: <code>http://10.8.0.1:1040</code><br />
+        Pengaturan ini dapat diubah kapan saja dari menu <strong>Aplikasi → Ganti Alamat Server</strong>.
+      </div>
+    </div>
+
+    <script>
+      const { ipcRenderer } = require('electron');
+      const urlInput = document.getElementById('url');
+      const errBox = document.getElementById('errBox');
+
+      ipcRenderer.invoke('get-server-url').then((saved) => {
+        if (saved) urlInput.value = saved;
+      });
+
+      document.getElementById('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.style.display = 'none';
+        try {
+          await ipcRenderer.invoke('save-server-url', urlInput.value);
+        } catch (err) {
+          errBox.textContent = err.message || 'Gagal menyimpan alamat server.';
+          errBox.style.display = 'block';
+        }
+      });
+    </script>
+  </body>
+</html>
+
